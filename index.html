@@ -1,311 +1,197 @@
-<!DOCTYPE html>
-<html lang="en">
+﻿<!doctype html>
+<html lang="en" class="no-js">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sayantan Banerjee — Product Manager</title>
-  <link rel="stylesheet" href="style.css">
-  <style>
-    /* ── HERO ── */
-    .hero {
-      min-height: 100vh;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      padding-top: var(--nav-h);
-      position: relative;
-      overflow: hidden;
-    }
-    .hero-left {
-      display: flex; flex-direction: column; justify-content: center;
-      padding: clamp(2rem, 6vw, 6rem) clamp(1.5rem, 5vw, 6rem);
-    }
-    .hero-eyebrow {
-      font-family: 'Space Mono', monospace;
-      font-size: .72rem; letter-spacing: .28em; text-transform: uppercase;
-      color: var(--gold); margin-bottom: 2rem;
-      display: flex; align-items: center; gap: .8rem;
-    }
-    .hero-eyebrow::before {
-      content: ''; display: block;
-      width: 32px; height: 1px; background: var(--gold);
-    }
-    .hero-name {
-      font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800;
-      font-size: clamp(3.5rem, 8vw, 7.5rem);
-      line-height: .95; letter-spacing: .05em;
-      color: var(--cream);
-    }
-    .hero-name span { display: block; }
-    .hero-name .last { color: var(--gold); }
-    .hero-role {
-      font-family: 'DM Serif Display', serif; font-style: italic;
-      font-size: clamp(1.2rem, 2.5vw, 1.8rem);
-      color: var(--muted); margin-top: 1.5rem; margin-bottom: 2.5rem;
-    }
-    .hero-role .typed { color: var(--text); }
-    .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
-
-    /* ── HERO RIGHT ── */
-    .hero-right {
-      position: relative; overflow: hidden;
-    }
-    .hero-grid-lines {
-      position: absolute; inset: 0;
-      background-image:
-        linear-gradient(var(--border) 1px, transparent 1px),
-        linear-gradient(90deg, var(--border) 1px, transparent 1px);
-      background-size: 60px 60px;
-      opacity: .4;
-    }
-    .hero-card {
-      position: absolute;
-      top: 40%; left: 20%;
-      transform: translate(-50%, -50%);
-      width: min(360px, 80%);
-      border: 1px solid var(--border);
-      background: var(--surface);
-      padding: 2rem;
-    }
-    .hero-avatar {
-      width: 90px; height: 90px; border-radius: 50%;
-      background: linear-gradient(135deg, var(--gold-dim), var(--gold));
-      display: flex; align-items: center; justify-content: center;
-      font-family: 'Syne', sans-serif; font-weight: 800;
-      font-size: 2rem; color: var(--bg);
-      margin-bottom: 1.5rem;
-    }
-    .hero-card-name {
-      font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700;
-      font-size: 1.25rem; color: var(--cream); margin-bottom: .3rem;
-    }
-    .hero-card-title {
-      font-family: 'Space Mono', monospace;
-      font-size: .65rem; letter-spacing: .12em;
-      color: var(--gold); text-transform: uppercase;
-    }
-    .hero-stats {
-      display: grid; grid-template-columns: 1fr 1fr;
-      gap: 1px; margin-top: 1.5rem;
-      border: 1px solid var(--border);
-    }
-    .hero-stat {
-      padding: 1rem; background: var(--bg);
-    }
-    .hero-stat-num {
-      font-family: 'Syne', sans-serif; font-weight: 800;
-      font-size: 1.8rem; color: var(--gold);
-      line-height: 1;
-    }
-    .hero-stat-label {
-      font-family: 'Space Mono', monospace;
-      font-size: .6rem; letter-spacing: .1em;
-      text-transform: uppercase; color: var(--muted);
-      margin-top: .3rem;
-    }
-    .hero-orb {
-      position: absolute; border-radius: 50%;
-      filter: blur(80px); pointer-events: none;
-    }
-    .hero-orb-1 { width: 500px; height: 500px; background: rgba(232,160,32,.08); top: -100px; right: -100px; }
-    .hero-orb-2 { width: 300px; height: 300px; background: rgba(232,160,32,.04); bottom: 50px; left: 20%; }
-
-    /* ── MARQUEE ── */
-    .marquee-wrap { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); overflow: hidden; padding: .8rem 0; }
-    .marquee { display: flex; width: max-content; animation: marquee 20s linear infinite; }
-    .marquee-item {
-      padding: 0 2.5rem;
-      font-family: 'Space Mono', monospace;
-      font-size: .7rem; letter-spacing: .18em; text-transform: uppercase;
-      color: var(--muted); white-space: nowrap;
-    }
-    .marquee-item span { color: var(--gold); margin-right: 2.5rem; }
-    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-
-    /* ── BRIEF BIO ── */
-    .bio-grid {
-      display: grid; grid-template-columns: 1fr 1.8fr;
-      gap: clamp(2rem, 6vw, 6rem); align-items: start;
-      padding: clamp(4rem,10vw,8rem) clamp(1.5rem,8vw,8rem);
-      max-width: 1200px; margin: 0 auto;
-    }
-    .bio-number {
-      font-family: 'Syne', sans-serif; font-weight: 800;
-      font-size: clamp(5rem, 15vw, 12rem);
-      line-height: 1; color: var(--border);
-      letter-spacing: -.04em;
-    }
-    .bio-text { padding-top: 1rem; }
-    .bio-text p {
-      font-size: clamp(1rem, 1.5vw, 1.15rem);
-      color: var(--muted); line-height: 1.75; margin-bottom: 1.5rem;
-    }
-    .bio-text p strong { color: var(--text); font-style: normal; font-family: inherit; font-weight: 400; }
-
-    /* ── SKILLS STRIP ── */
-    .skills-strip {
-      display: flex; flex-wrap: wrap; gap: .5rem;
-      padding: 0 clamp(1.5rem,8vw,8rem) clamp(3rem,8vw,6rem);
-      max-width: 1200px; margin: 0 auto;
-    }
-
-    @media (max-width: 900px) {
-      .hero { grid-template-columns: 1fr; }
-      .hero-right { display: none; }
-      .bio-grid { grid-template-columns: 1fr; }
-      .bio-number { font-size: clamp(4rem,20vw,8rem); }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sayantan Banerjee | Product Manager</title>
+<meta name="description" content="Sayantan Banerjee is a Product Manager building B2B SaaS, mobile and API products. Currently at Synesis IT on Convay; previously at Barikoi.">
+<meta property="og:title" content="Sayantan Banerjee | Product Manager">
+<meta property="og:description" content="B2B SaaS, mobile and API products across video conferencing, mapping, logistics and banking.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.remove('no-js')</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<div class="noise"></div>
-<div class="cursor"><div class="cursor-dot"></div></div>
-<div class="cursor"><div class="cursor-ring"></div></div>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">Sayantan Banerjee</a>
+    <nav aria-label="Main">
+      <ul id="menu">
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="work.html">Work</a></li>
+        <li><a href="#path">Experience</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><button class="theme-btn" id="theme" type="button" aria-label="Toggle light and dark theme">◐</button></li>
+      </ul>
+    </nav>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
+</header>
 
-<nav>
-  <div class="nav-logo">SB</div>
-  <ul class="nav-links">
-    <li><a href="index.html">Home</a></li>
-    <li><a href="about.html">About</a></li>
-    <li><a href="experience.html">Experience</a></li>
-    <li><a href="projects.html">Projects</a></li>
-    <li><a href="contact.html">Contact</a></li>
-  </ul>
-  <a href="contact.html" class="nav-cta">Let's Talk</a>
-  <div class="hamburger" id="ham"><span></span><span></span><span></span></div>
-</nav>
-
-<div class="mobile-menu" id="mobileMenu">
-  <a href="index.html">Home</a>
-  <a href="about.html">About</a>
-  <a href="experience.html">Experience</a>
-  <a href="projects.html">Projects</a>
-  <a href="contact.html">Contact</a>
-</div>
-
-<main>
-  <!-- HERO -->
-  <section class="hero">
-    <div class="hero-orb hero-orb-1"></div>
-    <div class="hero-orb hero-orb-2"></div>
-
-    <div class="hero-left">
-      <p class="hero-eyebrow reveal">Product Development Manager</p>
-      <h1 class="hero-name">
-        <span class="reveal">Sayantan</span>
-        <span class="last reveal">Banerjee</span>
-      </h1>
-      <p class="hero-role reveal">
-        I build products that&nbsp;<span class="typed" id="typed"></span><span class="blink" style="color:var(--gold)">|</span>
-      </p>
-      <div class="hero-cta reveal">
-        <a href="projects.html" class="btn btn-primary">View My Work →</a>
-        <a href="contact.html" class="btn btn-outline">Get In Touch</a>
+<main id="main">
+  <!-- Hero -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Product Manager · Dhaka</p>
+        <h1>I turn messy problems into products <span class="soft">people actually use.</span></h1>
+        <p class="lead">
+          I'm Sayantan, an Associate Product Manager at <strong>Synesis IT</strong>, owning the roadmap for Convay's meeting, webinar and API products.
+          Before that, four years at <a href="https://barikoi.com" target="_blank" rel="noopener">Barikoi</a> building SaaS for banks and logistics teams.
+        </p>
+        <div class="cta-row">
+          <a class="btn primary" href="#work">See my work</a>
+          <a class="btn ghost" href="assets/Sayantan_Banerjee_CV.pdf">Download CV</a>
+        </div>
       </div>
+      <img class="portrait" src="assets/profile.jpg" alt="Portrait of Sayantan Banerjee" width="260" height="260">
     </div>
+  </div>
 
-    <div class="hero-right">
-      <div class="hero-grid-lines"></div>
-      <div class="hero-card reveal">
-        <div class="hero-avatar">SB</div>
-        <div class="hero-card-name">Sayantan Banerjee</div>
-        <div class="hero-card-title">Product Development Manager</div>
-        <div class="hero-stats">
-          <div class="hero-stat">
-            <div class="hero-stat-num">3+</div>
-            <div class="hero-stat-label">Years in PM</div>
+  <!-- Work -->
+  <section id="work" aria-labelledby="work-h">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2 id="work-h">Selected work</h2>
+        <p>Four products, from discovery to launch and iteration.</p>
+      </div>
+      <div class="work-grid">
+        <div class="card reveal">
+          <div class="thumb t1" aria-hidden="true">Convay</div>
+          <div class="card-body">
+            <span class="tag">Video meetings · API</span>
+            <h3>Convay Meeting API</h3>
+            <p>A platform for meeting creation, authentication, roles, attendance, webhooks and recordings, built to support sessions of 350–500+ participants.</p>
+            <span class="soon">Case study coming soon</span>
           </div>
-          <div class="hero-stat">
-            <div class="hero-stat-num">53</div>
-            <div class="hero-stat-label">Features Shipped</div>
+        </div>
+        <a class="card reveal" href="verify.html">
+          <div class="thumb t2" aria-hidden="true">Verify</div>
+          <div class="card-body">
+            <span class="tag">Banking · SaaS</span>
+            <h3>Verify</h3>
+            <p>Digital contact point verification for City Bank and BRAC Bank. Teams processed 80% more credit card and loan files.</p>
+            <span class="more">Read case study →</span>
           </div>
-          <div class="hero-stat">
-            <div class="hero-stat-num">23%</div>
-            <div class="hero-stat-label">Revenue Growth</div>
+        </a>
+        <a class="card reveal" href="rapido.html">
+          <div class="thumb t3" aria-hidden="true">Rapido</div>
+          <div class="card-body">
+            <span class="tag">Logistics · SaaS</span>
+            <h3>Rapido</h3>
+            <p>Delivery management with route optimization and an area-based priority queue. Delivery costs down 15%, client satisfaction up 35%.</p>
+            <span class="more">Read case study →</span>
           </div>
-          <div class="hero-stat">
-            <div class="hero-stat-num">3</div>
-            <div class="hero-stat-label">Core Products</div>
+        </a>
+        <div class="card reveal">
+          <div class="thumb t4" aria-hidden="true">BanGrow</div>
+          <div class="card-body">
+            <span class="tag">Hult Prize · Agritech</span>
+            <h3>BanGrow</h3>
+            <p>An integrated farming ecosystem combining aquaponics, hydroponics and fish farming. Crop yield up 30%.</p>
+            <span class="soon">Student project</span>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- MARQUEE -->
-  <div class="marquee-wrap">
-    <div class="marquee">
-      <span class="marquee-item"><span>✦</span> Product Strategy</span>
-      <span class="marquee-item"><span>✦</span> AI Integration</span>
-      <span class="marquee-item"><span>✦</span> GTM Planning</span>
-      <span class="marquee-item"><span>✦</span> SaaS Products</span>
-      <span class="marquee-item"><span>✦</span> LLM & RAG</span>
-      <span class="marquee-item"><span>✦</span> User Experience</span>
-      <span class="marquee-item"><span>✦</span> Data Analytics</span>
-      <span class="marquee-item"><span>✦</span> Stakeholder Mgmt</span>
-      <span class="marquee-item"><span>✦</span> Product Strategy</span>
-      <span class="marquee-item"><span>✦</span> AI Integration</span>
-      <span class="marquee-item"><span>✦</span> GTM Planning</span>
-      <span class="marquee-item"><span>✦</span> SaaS Products</span>
-      <span class="marquee-item"><span>✦</span> LLM & RAG</span>
-      <span class="marquee-item"><span>✦</span> User Experience</span>
-      <span class="marquee-item"><span>✦</span> Data Analytics</span>
-      <span class="marquee-item"><span>✦</span> Stakeholder Mgmt</span>
+  <!-- Results -->
+  <section aria-labelledby="results-h">
+    <div class="wrap">
+      <h2 id="results-h" class="visually-hidden" style="position:absolute;left:-999px">Results</h2>
+      <div class="results reveal">
+        <div class="stat"><strong>23%</strong><span>revenue increase from two launched SaaS products</span></div>
+        <div class="stat"><strong>80%</strong><span>more files processed by bank verification teams</span></div>
+        <div class="stat"><strong>15%</strong><span>lower delivery costs with Rapido</span></div>
+        <div class="stat"><strong>20+</strong><span>product and API features shipped at Convay</span></div>
+      </div>
     </div>
-  </div>
+  </section>
 
-  <!-- BIO -->
-  <div class="bio-grid">
-    <div class="bio-number reveal">04</div>
-    <div class="bio-text">
-      <p class="reveal">I'm a <strong>Product Development Manager</strong> from Bangladesh with over 3 years of experience turning complex business challenges into elegant digital products. Currently open to new opportunities.</p>
-      <p class="reveal">At <strong>Barikoi Technologies</strong>, I led the design and launch of SaaS products from zero to market — integrating AI capabilities like LLMs and RAG to build smarter, faster solutions that actually move the needle.</p>
-      <p class="reveal">I believe great products live at the intersection of <strong>data, empathy, and execution</strong>. I don't just ship features — I build systems that grow businesses.</p>
-      <a href="about.html" class="btn btn-outline reveal" style="margin-top:.5rem">More About Me →</a>
+  <!-- Experience -->
+  <section id="path" aria-labelledby="path-h">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2 id="path-h">Where I've worked</h2>
+        <p>Research, PRDs, analytics and cross-functional delivery.</p>
+      </div>
+      <ol class="path reveal">
+        <li>
+          <span class="when">Jul 2026 – Present</span>
+          <div><h3>Associate Product Manager, Synesis IT PLC</h3><p>Convay video meetings, webinars and Meeting API. Mapping how Meet, Chat, Drive and Mail fit into one product ecosystem.</p></div>
+        </li>
+        <li>
+          <span class="when">Jan 2022 – Oct 2025</span>
+          <div><h3>Product Manager, Barikoi Technologies</h3><p>Launched map-based SaaS for iOS and Android, built Verify and Rapido, ran A/B tests, and built a GPT-based support chatbot.</p></div>
+        </li>
+        <li>
+          <span class="when">Aug 2019 – Apr 2021</span>
+          <div><h3>Program Coordinator, Shabuj Tarunno</h3><p>Planned programs, managed the budget and ran communications.</p></div>
+        </li>
+      </ol>
     </div>
-  </div>
+  </section>
 
-  <div class="divider"></div>
-
-  <!-- SKILLS STRIP -->
-  <div class="skills-strip" style="margin-top:2.5rem">
-    <span class="tag gold">Product-Led Growth</span>
-    <span class="tag">PowerBI</span>
-    <span class="tag gold">LLM / RAG</span>
-    <span class="tag">Figma</span>
-    <span class="tag gold">GTM Strategy</span>
-    <span class="tag">Python</span>
-    <span class="tag">A/B Testing</span>
-    <span class="tag gold">Roadmapping</span>
-    <span class="tag">QGIS</span>
-    <span class="tag">Hotjar</span>
-    <span class="tag gold">North Star Metrics</span>
-    <span class="tag">SQL / DBeaver</span>
-  </div>
-  <br><br><br>
+  <!-- Connect -->
+  <section id="connect" class="connect" aria-labelledby="connect-h">
+    <div class="wrap reveal">
+      <h2 id="connect-h">Let's talk product.</h2>
+      <p>Happy to chat about collaborations, product ideas or just say hello.</p>
+      <a class="email" href="mailto:sayantan98.sb@gmail.com">sayantan98.sb@gmail.com</a>
+      <div class="socials">
+        <a href="https://linkedin.com/in/sayantan-banerjee" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="assets/Sayantan_Banerjee_CV.pdf">CV (PDF)</a>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>
-  <p>© 2025 Sayantan Banerjee. All rights reserved.</p>
-  <div class="footer-links">
-    <a href="mailto:sayantan420.sb@gmail.com">Email</a>
-    <a href="https://www.chess.com/member/sayantanbanerjee7" target="_blank">Chess.com</a>
-    <a href="contact.html">Contact</a>
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> Sayantan Banerjee</span>
+    <span>Dhaka, Bangladesh</span>
   </div>
 </footer>
 
-<script src="main.js"></script>
 <script>
-  // Blink cursor
-  const blink = document.querySelector('.blink');
-  if (blink) setInterval(() => blink.style.opacity = blink.style.opacity === '0' ? '1' : '0', 530);
-  // Typewriter
-  typeWriter(document.getElementById('typed'), [
-    'drive growth.',
-    'solve real problems.',
-    'delight users.',
-    'scale businesses.',
-  ]);
+(function () {
+  var root = document.documentElement;
+  try { var t = localStorage.getItem('theme'); if (t) root.setAttribute('data-theme', t); } catch (e) {}
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  document.getElementById('theme').addEventListener('click', function () {
+    var dark = root.getAttribute('data-theme') === 'dark' ||
+      (!root.getAttribute('data-theme') && matchMedia('(prefers-color-scheme: dark)').matches);
+    var next = dark ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+  });
+
+  var btn = document.getElementById('menuBtn'), menu = document.getElementById('menu');
+  btn.addEventListener('click', function () {
+    var open = menu.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && menu.classList.contains('open')) { menu.classList.remove('open'); btn.setAttribute('aria-expanded', false); btn.focus(); }
+  });
+
+  var els = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: .12 });
+    els.forEach(function (el) { io.observe(el); });
+  } else { els.forEach(function (el) { el.classList.add('in'); }); }
+})();
 </script>
 </body>
 </html>
+
